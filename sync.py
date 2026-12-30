@@ -127,7 +127,7 @@ def read_range(fetch, label, first, last, wrapper):
         return (read_range(fetch, label, first, mid, wrapper) +
                 read_range(fetch, label, mid+ONE, last, wrapper))
 
-def snapshot(end, fetch, start=None, full=False):
+def snapshot(end, fetch, start=None, full=False, allow_empty=False):
     start = start or end - (DAYS-1)*ONE
     daily, workouts, ids = {}, [], set()
     offset = 0
@@ -182,7 +182,7 @@ def snapshot(end, fetch, start=None, full=False):
             start = min(start,min(daily))
         if full:
             print(label + " history checked.", flush=True)
-    if not daily and not workouts:
+    if not daily and not workouts and not allow_empty:
         raise SyncError("No data available. Previous file retained.")
     return document(start, end, [daily[d] for d in sorted(daily)], sorted(workouts, key=lambda row: row["date"]))
 
@@ -219,6 +219,15 @@ def month_path(month):
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
         raise SyncError("Bad archive month.")
     return month.replace("-", "/") + ".json"
+
+def daily_gaps(daily):
+    """Report internal gaps only, never infer missing dates before the first reading."""
+    gaps = []
+    for a,b in zip(daily,daily[1:]):
+        first, last = calendar_day(a["date"])+ONE, calendar_day(b["date"])-ONE
+        if first <= last:
+            gaps.append({"from":str(first), "through":str(last), "days":(last-first).days+1})
+    return gaps
 
 def archive(sources, end, checked=None):
     """Newer daily fields win. Refresh whole workout days to preserve same-day repeats."""
@@ -271,7 +280,7 @@ def archive(sources, end, checked=None):
     files["summary.json"] = {
         "schema":"trailnote.archive.v1", "source":"Garmin Connect", "window_timezone":"Asia/Taipei",
         "as_of": str(end), "last_full_scan": checked, "latest":"latest.json",
-        "overall": stats(daily, activities), "months":months,
+        "overall": stats(daily, activities), "daily_gaps":daily_gaps(daily), "months":months,
     }
     return files
 
@@ -326,6 +335,15 @@ def main():
     result = snapshot(today, fetch, start, full)
     checked = str(today) if full else index["last_full_scan"]
     files = archive([*docs, result], today, checked)
+    if full or "daily_gaps" not in index:
+        # Retry short gaps separately in case a wide search missed records.
+        retry = []
+        for gap in files["summary.json"]["daily_gaps"]:
+            if gap["days"] <= 31:
+                retry.append(snapshot(calendar_day(gap["through"]),fetch,calendar_day(gap["from"]),
+                                      allow_empty=True))
+        if retry:
+            files = archive([*docs, result, *retry],today,checked)
     save_files(root, files, (key,token))
     print("Archive ready.")
 

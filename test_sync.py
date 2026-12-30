@@ -5,6 +5,7 @@ import runpy
 from pathlib import Path
 import unittest
 import tempfile
+from unittest.mock import patch
 
 app = runpy.run_path(str(Path(__file__).with_name("sync.py")))
 snapshot = app["snapshot"]
@@ -12,6 +13,53 @@ error = app["SyncError"]
 end = dt.date(2026, 3, 30)
 
 class Tests(unittest.TestCase):
+    def test_gap(self):
+        self.assertEqual(app["daily_gaps"]([{"date":"2024-02-28"},{"date":"2024-03-01"}]),
+                         [{"from":"2024-02-29","through":"2024-02-29","days":1}])
+        calls=[]
+        def fetch(label,path):
+            calls.append(label)
+            self.assertIn("2024-02-29",path)
+            return []
+        leap=dt.date(2024,2,29)
+        self.assertEqual(snapshot(leap,fetch,leap,allow_empty=True)["daily"],[])
+        self.assertEqual(set(calls),{"Health","HRV","Sleep","Workouts"})
+
+    def test_resume_after_gap_and_failure(self):
+        # The next successful run should catch dates outside the rolling window.
+        today = dt.datetime.now(app["TAIPEI"]).date()
+        last = today - dt.timedelta(days=70)
+        missing = str(last + dt.timedelta(days=3))
+        seed = app["document"](last,last,[{"date":str(last),"steps":40}],[])
+        old = app["archive"]([seed],last,str(last))
+        def fake_request(label,path,token,**kwargs):
+            if label == "Authentication":
+                return "synthetic-access-token"
+            if label == "Health":
+                self.assertIn("startDate="+str(last-dt.timedelta(days=1)),path)
+                return {"data":[{"calendarDate":missing,"totalSteps":8},
+                                {"calendarDate":str(today),"totalSteps":22}]}
+            return []
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            app["save_files"](root,old)
+            environment={"GARMIN_PERSONAL_API_KEY":"synthetic-key","FULL_RESCAN":"false"}
+            with patch.dict(app["os"].environ,environment), patch.object(app["time"],"sleep"), \
+                 patch.dict(app["main"].__globals__,{"Path":lambda _:root,"request":fake_request}):
+                app["main"]()
+                index,docs=app["previous"](root)
+                self.assertEqual(index["overall"]["daily_records"],3)
+                self.assertEqual(index["last_full_scan"],str(last))
+                self.assertEqual([row["date"] for doc in docs for row in doc["daily"]],[str(last),missing,str(today)])
+                saved={p:p.read_bytes() for p in root.rglob("*.json")}
+                def failed(label,path,token,**kwargs):
+                    if label=="Sleep":
+                        raise error("offline")
+                    return "synthetic-access-token" if label=="Authentication" else []
+                with patch.dict(app["main"].__globals__,{"request":failed}), self.assertRaises(error):
+                    app["main"]()
+                self.assertEqual(saved,{p:p.read_bytes() for p in root.rglob("*.json")})
+
     def test_monthly(self):
         daily = [{"date":"2024-02-29","steps":120}, {"date":"2025-12-31","steps":0,"hrv_ms":50}]
         same = {"date":"2025-12-31","sport":"cycling","duration_s":1800}
