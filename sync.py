@@ -22,11 +22,13 @@ ACTIVITY = "/activitylist-service/activities/search/activities"
 
 # No raw records, account identifiers, locations, titles, notes or exact times.
 HEALTH_FIELDS = {
-    "steps": "totalSteps", "resting_hr_bpm": "restingHeartRate",
-    "max_hr_bpm": "maxHeartRate", "stress_avg": "averageStressLevel",
-    "body_battery_high": "bodyBatteryHighestValue", "body_battery_low": "bodyBatteryLowestValue",
-    "active_kcal": "activeKilocalories", "moderate_min": "moderateIntensityMinutes",
-    "vigorous_min": "vigorousIntensityMinutes",
+    "steps": "movement.steps.value|totalSteps", "resting_hr_bpm": "heartRate.restingValue|restingHeartRate",
+    "max_hr_bpm": "heartRate.maxValue|maxHeartRate", "stress_avg": "stress.avgLevel|averageStressLevel",
+    "body_battery_high": "bodyBattery.maxValue|bodyBatteryHighestValue",
+    "body_battery_low": "bodyBattery.minValue|bodyBatteryLowestValue",
+    "active_kcal": "calories.burnedActive|activeKilocalories",
+    "moderate_min": "intensityMinutes.moderate|moderateIntensityMinutes",
+    "vigorous_min": "intensityMinutes.vigorous|vigorousIntensityMinutes",
 }
 SLEEP_FIELDS = {
     "sleep_s": "sleepTimeSeconds", "rem_s": "remSleepSeconds", "deep_s": "deepSleepSeconds",

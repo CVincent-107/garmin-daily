@@ -11,6 +11,13 @@ error = app["SyncError"]
 end = dt.date(2026, 3, 30)
 
 class Tests(unittest.TestCase):
+    def test_v2_health(self):
+        values = app["pick"]({"movement": {"steps": {"value": 1234}}, "heartRate": {"restingValue": 55},
+                              "stress": {"avgLevel": 17}, "bodyBattery": {"maxValue": 85, "minValue": 28},
+                              "intensityMinutes": {"moderate": 30}}, app["HEALTH_FIELDS"])
+        self.assertEqual(values, dict(steps=1234, resting_hr_bpm=55, stress_avg=17,
+                                     body_battery_high=85, body_battery_low=28, moderate_min=30))
+
     def test_export(self):
         def fetch(label, path):
             if label == "Health":
