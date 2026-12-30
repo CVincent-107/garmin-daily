@@ -4,6 +4,7 @@ import json
 import runpy
 from pathlib import Path
 import unittest
+import tempfile
 
 app = runpy.run_path(str(Path(__file__).with_name("sync.py")))
 snapshot = app["snapshot"]
@@ -11,6 +12,45 @@ error = app["SyncError"]
 end = dt.date(2026, 3, 30)
 
 class Tests(unittest.TestCase):
+    def test_monthly(self):
+        daily = [{"date":"2024-02-29","steps":120}, {"date":"2025-12-31","steps":0,"hrv_ms":50}]
+        same = {"date":"2025-12-31","sport":"cycling","duration_s":1800}
+        old = app["document"]("2024-02-29","2025-12-31",daily,[same,same])
+        new = app["document"]("2025-12-31","2026-01-30",[
+            {"date":"2025-12-31","hrv_ms":54},{"date":"2026-01-30","steps":30}], [same])
+        today=dt.date(2026,1,30)
+        files=app["archive"]([old,old,new],today,str(today))
+        self.assertEqual(files["2024/02.json"]["end_date"],"2024-02-29")
+        self.assertEqual(files["2025/12.json"]["daily"],[{"date":"2025-12-31","steps":0,"hrv_ms":54}])
+        self.assertEqual(files["latest.json"],files["garmin/latest.json"])
+        self.assertEqual(files["latest.json"]["start_date"],"2026-01-01")
+        self.assertEqual(len(files["latest.json"]["daily"]),1)
+        total=files["summary.json"]["overall"]
+        self.assertEqual(total["workouts"],2)
+        self.assertEqual(total["duration_s"]["total"],3600)
+        self.assertEqual(total["averages"]["steps"],{"mean":50,"days":3})
+        with tempfile.TemporaryDirectory() as root:
+            app["save_files"](Path(root),files)
+            idx,docs=app["previous"](Path(root))
+            self.assertEqual(files,app["archive"](docs+[new],today,idx["last_full_scan"]))
+
+    def test_backfill(self):
+        def fetch(label,path):
+            if label=="Workouts":
+                self.assertNotIn("startDate",path)
+                return [{"startTimeLocal":"2012-01-01","activityId":9}]
+            if label=="Sleep":
+                return [{"calendarDate":"2016-02-29","sleepTimeSeconds":24000},
+                        {"calendarDate":"2025-12-01","sleepTimeSeconds":25000}]
+            return []
+        doc=snapshot(end,fetch,full=True)
+        self.assertEqual(len(doc["daily"]),2)
+        self.assertEqual(len(doc["activities"]),1)
+
+    def test_unsafe_archive(self):
+        with self.assertRaises(error):
+            app["archive"]([app["document"](end,end,[{"date":str(end),"name":"private"}],[])],end)
+
     def test_v2_health(self):
         values = app["pick"]({"movement": {"steps": {"value": 1234}}, "heartRate": {"restingValue": 55},
                               "stress": {"avgLevel": 17}, "bodyBattery": {"maxValue": 85, "minValue": 28},

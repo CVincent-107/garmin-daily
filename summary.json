@@ -1,0 +1,125 @@
+{
+  "schema": "trailnote.archive.v1",
+  "source": "Garmin Connect",
+  "window_timezone": "Asia/Taipei",
+  "as_of": "2026-12-30",
+  "last_full_scan": null,
+  "latest": "latest.json",
+  "overall": {
+    "first_record": "2026-12-01",
+    "last_record": "2026-12-30",
+    "daily_records": 30,
+    "averages": {
+      "steps": {
+        "mean": 8698.5,
+        "days": 30
+      },
+      "resting_hr_bpm": {
+        "mean": 44.31,
+        "days": 29
+      },
+      "hrv_ms": {
+        "mean": 80.55,
+        "days": 29
+      },
+      "sleep_s": {
+        "mean": 24583.03,
+        "days": 29
+      },
+      "sleep_score": {
+        "mean": 64.93,
+        "days": 29
+      },
+      "stress_avg": {
+        "mean": 35.72,
+        "days": 29
+      },
+      "body_battery_high": {
+        "mean": 75.0,
+        "days": 30
+      },
+      "body_battery_low": {
+        "mean": 20.27,
+        "days": 30
+      },
+      "active_kcal": {
+        "mean": 305.1,
+        "days": 30
+      }
+    },
+    "workouts": 19,
+    "workout_days": 18,
+    "workouts_by_sport": {
+      "running": 18,
+      "track_running": 1
+    },
+    "distance_m": {
+      "total": 78575.26,
+      "workouts": 19
+    },
+    "duration_s": {
+      "total": 26655.78,
+      "workouts": 19
+    }
+  },
+  "months": {
+    "2026-12": {
+      "file": "2026/12.json",
+      "first_record": "2026-12-01",
+      "last_record": "2026-12-30",
+      "daily_records": 30,
+      "averages": {
+        "steps": {
+          "mean": 8698.5,
+          "days": 30
+        },
+        "resting_hr_bpm": {
+          "mean": 44.31,
+          "days": 29
+        },
+        "hrv_ms": {
+          "mean": 80.55,
+          "days": 29
+        },
+        "sleep_s": {
+          "mean": 24583.03,
+          "days": 29
+        },
+        "sleep_score": {
+          "mean": 64.93,
+          "days": 29
+        },
+        "stress_avg": {
+          "mean": 35.72,
+          "days": 29
+        },
+        "body_battery_high": {
+          "mean": 75.0,
+          "days": 30
+        },
+        "body_battery_low": {
+          "mean": 20.27,
+          "days": 30
+        },
+        "active_kcal": {
+          "mean": 305.1,
+          "days": 30
+        }
+      },
+      "workouts": 19,
+      "workout_days": 18,
+      "workouts_by_sport": {
+        "running": 18,
+        "track_running": 1
+      },
+      "distance_m": {
+        "total": 78575.26,
+        "workouts": 19
+      },
+      "duration_s": {
+        "total": 26655.78,
+        "workouts": 19
+      }
+    }
+  }
+}
