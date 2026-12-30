@@ -67,6 +67,13 @@
       "workouts": 166
     }
   },
+  "daily_gaps": [
+    {
+      "from": "2026-07-06",
+      "through": "2026-07-14",
+      "days": 9
+    }
+  ],
   "months": {
     "2026-02": {
       "file": "2026/02.json",
