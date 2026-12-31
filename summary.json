@@ -2,69 +2,69 @@
   "schema": "trailnote.archive.v1",
   "source": "Garmin Connect",
   "window_timezone": "Asia/Taipei",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "last_full_scan": "2026-12-30",
   "latest": "latest.json",
   "overall": {
     "first_record": "2026-02-07",
-    "last_record": "2026-12-30",
-    "daily_records": 318,
+    "last_record": "2027-01-01",
+    "daily_records": 320,
     "averages": {
       "steps": {
-        "mean": 9318.49,
-        "days": 303
+        "mean": 9306.73,
+        "days": 305
       },
       "resting_hr_bpm": {
-        "mean": 49.08,
-        "days": 302
+        "mean": 49.03,
+        "days": 304
       },
       "hrv_ms": {
-        "mean": 72.86,
-        "days": 246
+        "mean": 72.94,
+        "days": 247
       },
       "sleep_s": {
-        "mean": 25337.72,
-        "days": 252
+        "mean": 25341.21,
+        "days": 253
       },
       "sleep_score": {
-        "mean": 69.75,
-        "days": 252
+        "mean": 69.77,
+        "days": 253
       },
       "stress_avg": {
-        "mean": 39.09,
-        "days": 301
+        "mean": 39.2,
+        "days": 303
       },
       "body_battery_high": {
-        "mean": 68.06,
-        "days": 302
+        "mean": 68.01,
+        "days": 304
       },
       "body_battery_low": {
-        "mean": 17.4,
-        "days": 302
+        "mean": 17.44,
+        "days": 304
       },
       "active_kcal": {
-        "mean": 277.98,
-        "days": 318
+        "mean": 278.02,
+        "days": 320
       }
     },
-    "workouts": 167,
-    "workout_days": 141,
+    "workouts": 168,
+    "workout_days": 142,
     "workouts_by_sport": {
       "breathwork": 17,
       "indoor_cardio": 2,
-      "running": 134,
+      "running": 135,
       "strength_training": 2,
       "track_running": 1,
       "treadmill_running": 9,
       "walking": 2
     },
     "distance_m": {
-      "total": 538579.35,
-      "workouts": 150
+      "total": 542124.89,
+      "workouts": 151
     },
     "duration_s": {
-      "total": 193508.1,
-      "workouts": 167
+      "total": 194580.77,
+      "workouts": 168
     }
   },
   "daily_gaps": [
@@ -658,60 +658,95 @@
     "2026-12": {
       "file": "2026/12.json",
       "first_record": "2026-12-01",
-      "last_record": "2026-12-30",
-      "daily_records": 30,
+      "last_record": "2026-12-31",
+      "daily_records": 31,
       "averages": {
         "steps": {
-          "mean": 9051.77,
-          "days": 30
+          "mean": 9194.0,
+          "days": 31
         },
         "resting_hr_bpm": {
-          "mean": 44.31,
-          "days": 29
+          "mean": 44.13,
+          "days": 30
         },
         "hrv_ms": {
-          "mean": 80.55,
-          "days": 29
+          "mean": 80.93,
+          "days": 30
         },
         "sleep_s": {
-          "mean": 24583.03,
-          "days": 29
+          "mean": 24637.6,
+          "days": 30
         },
         "sleep_score": {
-          "mean": 64.93,
-          "days": 29
+          "mean": 65.3,
+          "days": 30
         },
         "stress_avg": {
-          "mean": 35.83,
-          "days": 29
+          "mean": 35.8,
+          "days": 30
         },
         "body_battery_high": {
-          "mean": 75.0,
-          "days": 30
+          "mean": 75.65,
+          "days": 31
         },
         "body_battery_low": {
-          "mean": 19.67,
-          "days": 30
+          "mean": 19.87,
+          "days": 31
         },
         "active_kcal": {
-          "mean": 321.27,
-          "days": 30
+          "mean": 327.35,
+          "days": 31
         }
       },
-      "workouts": 20,
-      "workout_days": 19,
+      "workouts": 21,
+      "workout_days": 20,
       "workouts_by_sport": {
-        "running": 19,
+        "running": 20,
         "track_running": 1
       },
       "distance_m": {
-        "total": 85591.38,
-        "workouts": 20
+        "total": 89136.92,
+        "workouts": 21
       },
       "duration_s": {
-        "total": 29000.36,
-        "workouts": 20
+        "total": 30073.03,
+        "workouts": 21
       }
+    },
+    "2027-01": {
+      "file": "2027/01.json",
+      "first_record": "2027-01-01",
+      "last_record": "2027-01-01",
+      "daily_records": 1,
+      "averages": {
+        "steps": {
+          "mean": 1588.0,
+          "days": 1
+        },
+        "resting_hr_bpm": {
+          "mean": 44.0,
+          "days": 1
+        },
+        "stress_avg": {
+          "mean": 77.0,
+          "days": 1
+        },
+        "body_battery_high": {
+          "mean": 26.0,
+          "days": 1
+        },
+        "body_battery_low": {
+          "mean": 22.0,
+          "days": 1
+        },
+        "active_kcal": {
+          "mean": 59.0,
+          "days": 1
+        }
+      },
+      "workouts": 0,
+      "workout_days": 0,
+      "workouts_by_sport": {}
     }
   }
 }
