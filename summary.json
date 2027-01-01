@@ -2,7 +2,7 @@
   "schema": "trailnote.archive.v1",
   "source": "Garmin Connect",
   "window_timezone": "Asia/Taipei",
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "last_full_scan": "2026-12-30",
   "latest": "latest.json",
   "overall": {
@@ -11,60 +11,60 @@
     "daily_records": 320,
     "averages": {
       "steps": {
-        "mean": 9306.73,
+        "mean": 9320.63,
         "days": 305
       },
       "resting_hr_bpm": {
-        "mean": 49.03,
+        "mean": 49.02,
         "days": 304
       },
       "hrv_ms": {
-        "mean": 72.94,
-        "days": 247
+        "mean": 72.98,
+        "days": 248
       },
       "sleep_s": {
-        "mean": 25341.21,
-        "days": 253
+        "mean": 25322.94,
+        "days": 254
       },
       "sleep_score": {
-        "mean": 69.77,
-        "days": 253
+        "mean": 69.74,
+        "days": 254
       },
       "stress_avg": {
-        "mean": 39.2,
+        "mean": 39.09,
         "days": 303
       },
       "body_battery_high": {
-        "mean": 68.01,
+        "mean": 68.16,
         "days": 304
       },
       "body_battery_low": {
-        "mean": 17.44,
+        "mean": 17.41,
         "days": 304
       },
       "active_kcal": {
-        "mean": 278.02,
+        "mean": 278.13,
         "days": 320
       }
     },
-    "workouts": 168,
-    "workout_days": 142,
+    "workouts": 169,
+    "workout_days": 143,
     "workouts_by_sport": {
       "breathwork": 17,
       "indoor_cardio": 2,
       "running": 135,
-      "strength_training": 2,
+      "strength_training": 3,
       "track_running": 1,
       "treadmill_running": 9,
       "walking": 2
     },
     "distance_m": {
       "total": 542124.89,
-      "workouts": 151
+      "workouts": 152
     },
     "duration_s": {
-      "total": 194580.77,
-      "workouts": 168
+      "total": 194611.45,
+      "workouts": 169
     }
   },
   "daily_gaps": [
@@ -720,33 +720,55 @@
       "daily_records": 1,
       "averages": {
         "steps": {
-          "mean": 1588.0,
+          "mean": 5828.0,
           "days": 1
         },
         "resting_hr_bpm": {
-          "mean": 44.0,
+          "mean": 40.0,
+          "days": 1
+        },
+        "hrv_ms": {
+          "mean": 82.0,
+          "days": 1
+        },
+        "sleep_s": {
+          "mean": 20700.0,
+          "days": 1
+        },
+        "sleep_score": {
+          "mean": 63.0,
           "days": 1
         },
         "stress_avg": {
-          "mean": 77.0,
+          "mean": 42.0,
           "days": 1
         },
         "body_battery_high": {
-          "mean": 26.0,
+          "mean": 72.0,
           "days": 1
         },
         "body_battery_low": {
-          "mean": 22.0,
+          "mean": 14.0,
           "days": 1
         },
         "active_kcal": {
-          "mean": 59.0,
+          "mean": 95.0,
           "days": 1
         }
       },
-      "workouts": 0,
-      "workout_days": 0,
-      "workouts_by_sport": {}
+      "workouts": 1,
+      "workout_days": 1,
+      "workouts_by_sport": {
+        "strength_training": 1
+      },
+      "distance_m": {
+        "total": 0.0,
+        "workouts": 1
+      },
+      "duration_s": {
+        "total": 30.68,
+        "workouts": 1
+      }
     }
   }
 }
